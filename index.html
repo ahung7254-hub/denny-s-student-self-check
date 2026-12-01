@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>img{max-width:100%}[hidden]{display:none!important}
+.wcz .czhw{display:none!important}
 /* ── 예문 빈칸 객관식 ── */
 .wcz{width:100%;max-width:1200px;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,24px)}
 .czen{font-family:"Nunito","Noto Sans KR",sans-serif;font-weight:700;color:var(--chalk);font-size:clamp(22px,min(3.3vw,5.8vh),54px);line-height:1.5;text-align:center;word-break:keep-all}
@@ -787,7 +788,7 @@ function wShow(p){
       ? `<span class="wko wml">${p.m.split(/ \/ (?=\d+\. )/).map(esc).join("<br>")}</span>`
       : `<span class="wko${p.m.length > 28 ? " wlong" : ""}">${esc(p.m)}</span>`);
   }
-  $("where").innerHTML = `${esc(wStep().short)} · ${wStep().cl || "DAY "}${pad(p.rday || p.day,2)} <b>${pad(p.dno || p.no,3)}</b>`;
+  $("where").innerHTML = wStep().kind === "cloze" ? "" : `${esc(wStep().short)} · ${wStep().cl || "DAY "}${pad(p.rday || p.day,2)} <b>${pad(p.dno || p.no,3)}</b>`;
   wReveal(false); fitSentence();
 }
 function wDraw(){
